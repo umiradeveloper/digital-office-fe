@@ -58,7 +58,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     return () => clearInterval(t);
   }, [me, pathname]);
   useEffect(() => {
-    if (!me || !can('APPROVAL_DECIDE')) return;
+    if (!me) return; // delegat tanpa izin approval tetap perlu melihat inbox
     const load = () => api<any[]>('/approvals/inbox').then((r) => setInboxCount(r.data.length)).catch(() => {});
     load();
     const t = setInterval(load, 30000);
@@ -70,7 +70,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   }
 
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
-  const visible = (i: NavItem) => (i.superOnly ? me.isSuperAdmin : !i.perms || can(...i.perms));
+  const visible = (i: NavItem) => (i.superOnly ? me.isSuperAdmin : !i.perms || can(...i.perms) || (i.count === 'inbox' && inboxCount > 0));
 
   return (
     <div className="shell">

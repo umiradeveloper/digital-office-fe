@@ -188,6 +188,7 @@ p { margin: 0; }
 .btn:hover { border-color: #b6cbd2; background: rgba(227, 239, 243, 0.7); text-decoration: none; }
 .btn:active { transform: translateY(1px); }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
+.input:disabled, .select:disabled, .textarea:disabled { background: var(--line-soft, #eef3f5); color: var(--muted, #6a8590); cursor: not-allowed; }
 .btn svg { width: 16px; height: 16px; }
 .btn.primary { background: linear-gradient(135deg, #0a7391, var(--ion-deep)); border-color: transparent; color: #ffffff; box-shadow: 0 6px 18px -10px rgba(2, 69, 88, 0.8); }
 .btn.copper { background: linear-gradient(135deg, #b4652c, var(--pulse)); border-color: transparent; color: #fff; }

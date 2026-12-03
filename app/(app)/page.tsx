@@ -34,7 +34,7 @@ export default function Dashboard() {
         </div>
         <div className="page-actions">
           {can('REQUEST_CREATE') && <Link className="btn primary" href="/requests/new"><FilePlus2 />Buat request</Link>}
-          {can('APPROVAL_DECIDE') && <Link className="btn" href="/approvals"><Stamp />Buka inbox</Link>}
+          {(can('APPROVAL_DECIDE') || !!s?.inboxPreview?.length) && <Link className="btn" href="/approvals"><Stamp />Buka inbox</Link>}
         </div>
       </div>
       <ErrorAlert error={error} />
@@ -47,7 +47,7 @@ export default function Dashboard() {
       </div>
 
       <div className="grid split-wide" style={{ marginBottom: 18 }}>
-        <Panel title="Menunggu keputusan Anda" sub="Diurutkan menurut prioritas, lalu jatuh tempo" actions={can('APPROVAL_DECIDE') && <Link href="/approvals" className="btn sm">Semua</Link>} bodyClass="tight">
+        <Panel title="Menunggu keputusan Anda" sub="Diurutkan menurut prioritas, lalu jatuh tempo" actions={(can('APPROVAL_DECIDE') || !!s?.inboxPreview?.length) && <Link href="/approvals" className="btn sm">Semua</Link>} bodyClass="tight">
           {loading ? <div className="panel-body"><Skeleton h={160} /></div>
             : !s?.inboxPreview?.length ? <Empty icon={<Stamp />} title="Inbox bersih">Request baru yang perlu Anda setujui akan muncul di sini.</Empty>
             : s.inboxPreview.map((i: any) => (
